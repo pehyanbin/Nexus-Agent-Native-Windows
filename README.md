@@ -123,3 +123,30 @@ python launch.py
 
 ### Native Windows diagnostics
 Run the Python backend directly inside Windows (not inside a Linux container). The existing terminal approval applies. Exact commands `nvidia-smi`, `ver`, `dir`, `Get-Location`, and `Get-ChildItem` run using fixed native executable arguments; other commands retain Docker isolation. GPU access requires a compatible driver and VM GPU access. Native diagnostics are not a general Windows shell or an OS sandbox. Run Nexus as a standard user. Windows execution has not been tested in this build.
+
+
+### Build it with Docker Compose 
+
+Run docker compose : 
+```
+docker compose -f docker-compose.yml -f docker-compose.desktop.yml up -d
+```
+
+Stop Docker Compose : 
+```
+docker compose -f docker-compose.yml -f docker-compose.desktop.yml down
+```
+
+Build without previous cache : 
+```
+docker compose -f docker-compose.yml -f docker-compose.desktop.yml build --no-cache
+```
+
+Check logs : 
+```
+docker compose -f docker-compose.yml -f docker-compose.desktop.yml logs --tail=100
+```
+
+Check docker container status : 
+- `docker ps`
+- `docker ps -a`

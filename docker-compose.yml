@@ -1,0 +1,36 @@
+services:
+  nexus-agent:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        COPY requirements.txt .
+        RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home --uid 10001 nexus && mkdir -p /data && chown nexus:nexus /data
+        COPY backend ./backend
+        COPY dist ./dist
+        USER nexus
+
+    environment:
+      NEXUS_HOME: /data
+      NEXUS_PORT: "8765"
+      NEXUS_OPEN_BROWSER: "0"
+      PYTHONUNBUFFERED: "1"
+
+    volumes:
+      - nexus-data:/data
+
+    command:
+      - python
+      - -c
+      - |
+        import os, uvicorn
+        from backend.api import app, TOKEN
+        port = int(os.environ['NEXUS_PORT'])
+        print(f'Private session URL (keep private): http://127.0.0.1:8000/#{TOKEN}', flush=True)
+        uvicorn.run(app, host='0.0.0.0', port=port, access_log=False)
+
+    restart: unless-stopped
+
+volumes:
+  nexus-data:
