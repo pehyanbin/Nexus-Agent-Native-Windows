@@ -23,7 +23,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe launch.py
 ```
 <br>
-**Windows Command Prompt** 
+<b>Windows Command Prompt</b>
 
 ```bash
 python -m venv .venv
