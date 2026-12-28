@@ -22,6 +22,16 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe launch.py
 ```
+<br>
+**Windows Command Prompt** 
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python launch.py
+```
+<br>
 
 The launcher opens a private loopback URL. If no window opens, copy the full URL from your terminal. Keep it private. Stop with Ctrl+C. To reopen after a restart, use the new URL. The default data directory is `~/.nexus-agent`. Database tables and the first project are created automatically. Copy `.env.example` to `.env` to change the port, display name, data directory or browser launch preference.
 
